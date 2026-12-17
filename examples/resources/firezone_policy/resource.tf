@@ -176,12 +176,14 @@ resource "firezone_policy" "posture_versions" {
 }
 
 # 10. "@latest": require the newest Firezone Client release for the device's
-# platform. Only valid for firezone.last_seen_version.
+# platform. "@latest-7d" requires the newest one published at least 7 days
+# ago instead, so devices have a week to update after a release. The number
+# of days goes from 0 to 90. Only valid for firezone.last_seen_version.
 resource "firezone_policy" "posture_latest_client" {
   group_id    = data.firezone_group.engineering.id
   resource_id = firezone_resource.posture_latest_client.id
 
-  posture = { field = "firezone.last_seen_version", gte = "@latest" }
+  posture = { field = "firezone.last_seen_version", gte = "@latest-7d" }
 }
 
 # 11. Numbers: integers and floats take eq, ne, gt, gte, lt and lte.
