@@ -194,12 +194,14 @@ resource "firezone_policy" "posture_versions" {
 }
 
 # 10. "@latest": require the newest Firezone Client release for the device's
-# platform. Only valid for firezone.last_seen_version.
+# platform. "@latest-7d" requires the newest one published at least 7 days
+# ago instead, so devices have a week to update after a release. The number
+# of days goes from 0 to 90. Only valid for firezone.last_seen_version.
 resource "firezone_policy" "posture_latest_client" {
   group_id    = data.firezone_group.engineering.id
   resource_id = firezone_resource.posture_latest_client.id
 
-  posture = { field = "firezone.last_seen_version", gte = "@latest" }
+  posture = { field = "firezone.last_seen_version", gte = "@latest-7d" }
 }
 
 # 11. Numbers: integers and floats take eq, ne, gt, gte, lt and lte.
@@ -507,7 +509,7 @@ The value's type follows the attribute's: `true` or `false` for a boolean, a num
 - boolean: `is`
 - string: `is`, `is_not`, `contains`, `does_not_contain`, `starts_with`, `ends_with`, `matches`, `does_not_match` (regular expressions), `is_in`, `is_not_in` (lists). Comparison ignores case.
 - integer, float: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`
-- version: `is`, `is_not`, `gt`, `gte`, `lt`, `lte`, with a dotted version such as `"14.4.1"`. For firezone.last_seen_version, `"@latest"` means the newest Client release for the device's platform.
+- version: `is`, `is_not`, `gt`, `gte`, `lt`, `lte`, with a dotted version such as `"14.4.1"`. For firezone.last_seen_version, `"@latest"` means the newest Client release for the device's platform, and `"@latest-7d"` the newest one published at least 7 days ago, so devices have time to update. The number of days goes from 0 to 90.
 - timestamp: `before`, `after` with an ISO 8601 datetime; `within_last`, `not_within_last` with an ISO 8601 duration such as `"PT24H"` or `"P30D"`
 - IP address: `is_in_cidr`, `is_not_in_cidr`, with a list of CIDRs
 - string list: `contains`, `does_not_contain` with a string; `contains_any_of`, `contains_all_of` with a list; `is_empty`, `is_not_empty`

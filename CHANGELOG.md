@@ -16,6 +16,12 @@ are listed under `### Changed`, with a note on what to do about them. From
 
 ## [Unreleased]
 
+### Added
+
+- Document `"@latest-Nd"` for `firezone.last_seen_version` in `posture`:
+  the newest Client release published at least N days ago (0 to 90), so
+  devices have time to update. `"@latest-7d"` allows a week.
+
 ## [0.4.1] - 2026-11-18
 
 ### Fixed

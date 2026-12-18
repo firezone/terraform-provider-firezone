@@ -32,7 +32,7 @@ import (
 //	    { field = "intune.enrolled", is = true },
 //	    { any = [
 //	      { field = "intune.compliance_state", is_in = ["compliant"], rows = "all" },
-//	      { field = "firezone.last_seen_version", gte = "@latest" },
+//	      { field = "firezone.last_seen_version", gte = "@latest-7d" },
 //	    ] },
 //	    { not = { field = "sentinelone.infected", is = true } },
 //	  ]
@@ -145,7 +145,9 @@ func postureAttribute() schema.DynamicAttribute {
 			"`matches`, `does_not_match` (regular expressions), `is_in`, `is_not_in` (lists). Comparison ignores case.\n" +
 			"- integer, float: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`\n" +
 			"- version: `is`, `is_not`, `gt`, `gte`, `lt`, `lte`, with a dotted version such as `\"14.4.1\"`. " +
-			"For firezone.last_seen_version, `\"@latest\"` means the newest Client release for the device's platform.\n" +
+			"For firezone.last_seen_version, `\"@latest\"` means the newest Client release for the device's platform, " +
+			"and `\"@latest-7d\"` the newest one published at least 7 days ago, so devices have time to update. " +
+			"The number of days goes from 0 to 90.\n" +
 			"- timestamp: `before`, `after` with an ISO 8601 datetime; `within_last`, `not_within_last` with an " +
 			"ISO 8601 duration such as `\"PT24H\"` or `\"P30D\"`\n" +
 			"- IP address: `is_in_cidr`, `is_not_in_cidr`, with a list of CIDRs\n" +
