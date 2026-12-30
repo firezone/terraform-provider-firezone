@@ -24,8 +24,7 @@ are listed under `### Changed`, with a note on what to do about them. From
 
 ### Security
 
-- Build with Go 1.26.12 and update `golang.org/x/net` to v0.64.0 for
-  CVE-2026-97044 (GO-2026-7051) and CVE-2026-97047 (GO-2026-7052).
+- Build with Go 1.26.12 and update `golang.org/x/net` to v0.64.0.
 
 ## [0.4.1] - 2026-11-18
 
