@@ -22,6 +22,10 @@ are listed under `### Changed`, with a note on what to do about them. From
   the newest Client release published at least N days ago (0 to 90), so
   devices have time to update. `"@latest-7d"` allows a week.
 
+### Security
+
+- Build with Go 1.26.12 and update `golang.org/x/net` to v0.64.0.
+
 ## [0.4.1] - 2026-11-18
 
 ### Fixed
